@@ -7,9 +7,9 @@ include("P:/MEA4/Modelisation_3D/mini_projet/mini_projet_a_jour/Fonction_mvmt.jl
 global clientID = startsimulation(simx_opmode_oneshot)
 
 if clientID==0 
-    println("Connexion établie")
+    println("Connection established")
 else 
-    println("Erreur de connexion")
+    println("Connection error")
 end
 
 using LinearAlgebra, Plots
@@ -31,18 +31,18 @@ sleep(2)
 
 
 
-function mvmt2(θinit, #0 intiiale
-    PA, #Point de départ
-    PB, #Point d'arrivé
-    Ad, #orientation désirée
-    dt, #Pas de temps
+function mvmt2(θinit, #initial θ
+    PA, #Start point
+    PB, #End point
+    Ad, #desired orientation
+    dt, #Time step
     θmin,
     θmax,
     α,
     rob) 
 
-    θ = copy(θinit) #copie du 0 intiale
-    n = 200 #nombre d'itérations
+    θ = copy(θinit) #copy of the initial θ
+    n = 200 #number of iterations
 
     θ_traj = zeros(length(θ), n)
     traj = zeros(3, n)
@@ -62,7 +62,7 @@ function mvmt2(θinit, #0 intiiale
 
         Ae = mgd[1:3, 1:3] 
 
-        A = Ad*transpose(Ae) #matrice d'orientation de l'efectueur
+        A = Ad*transpose(Ae) #end-effector orientation matrix
 
 
         ϕa = A[3, 2] - A[2, 3]
@@ -97,14 +97,14 @@ function mvmt2(θinit, #0 intiiale
 
     println(θmoy)
 
-    mgd_final = MGD(θ, rob)       # θ contient les angles finaux
-    Pe_final = mgd_final[1:3, 4]  # position finale
-    Ae_final = mgd_final[1:3, 1:3] # orientation finale (matrice 3x3)
+    mgd_final = MGD(θ, rob)       # θ contains the final angles
+    Pe_final = mgd_final[1:3, 4]  # final position
+    Ae_final = mgd_final[1:3, 1:3] # final orientation (3x3 matrix)
 
     Orientation_f = R2RTL(Ae_final)
 
-    println("Postion finale (m): ", Pe_final)
-    println("Orientation finale (rad): ", Orientation_f)
+    println("Final position (m): ", Pe_final)
+    println("Final orientation (rad): ", Orientation_f)
     return θ_traj[:, 1:k_end], traj[:, 1:k_end]
 end
 
@@ -131,41 +131,41 @@ Ad = RTL2R(pi/12, pi/6, 0.0)
 stopsimulation(clientID, simx_opmode_oneshot)
 
 
-# Axe temps (itérations)
+# Time axis (iterations)
 t = 1:size(θ_traj, 2)
 
-# Liste des graphiques
+# List of plots
 plots = Any[]
 
-#= --- Graphe du déplacement selon z ---
+#= --- Plot of displacement along z ---
 push!(
     plots,
     plot(
         t,
         z_traj,
-        xlabel = "Temps (itérations)",
+        xlabel = "Time (iterations)",
         ylabel = "z (m)",
-        title  = "Déplacement de l’effecteur selon z",
+        title  = "End-effector displacement along z",
         legend = false
     )
 )
 
-# --- Graphes des articulations ---
+# --- Joint plots ---
 for i = 1:size(θ_traj, 1)
     push!(
         plots,
         plot(
             t,
             θ_traj[i, :],
-            xlabel = "Temps (itérations)",
-            ylabel = "Angle articulaire (rad)",
-            title  = "Articulation q$i",
+            xlabel = "Time (iterations)",
+            ylabel = "Joint angle (rad)",
+            title  = "Joint q$i",
             legend = false
         )
     )
 end
 
-# --- Affichage en grille ---
+# --- Grid layout ---
 plot(
     plots...,
     layout = (4, 2),
@@ -175,7 +175,7 @@ plot(
 using Plots
 
 # ===============================
-# Données issues de ta fonction
+# Data produced by your function
 # ===============================
 # θ_traj : (7 × N)
 # traj   : (6 × N)
@@ -183,17 +183,17 @@ using Plots
 N = size(θ_traj, 2)
 t = 1:N
 
-# Extraction trajectoire effecteur
+# Extract end-effector trajectory
 x_traj = traj[1, :]
 y_traj = traj[2, :]
 z_traj = traj[3, :]
 
 # ===============================
-# Liste des graphiques
+# List of plots
 # ===============================
 plots = Any[]
 
-# --- Trajectoire 3D de l’effecteur ---
+# --- 3D end-effector trajectory ---
 push!(
     plots,
     plot(
@@ -203,29 +203,29 @@ push!(
         xlabel = "x (m)",
         ylabel = "y (m)",
         zlabel = "z (m)",
-        title  = "Trajectoire 3D de l’effecteur",
+        title  = "3D end-effector trajectory",
         linewidth = 2,
         legend = false
     )
 )
 
-# --- Évolution des 5 premières articulations ---
+# --- Evolution of the first 5 joints ---
 for i in 1:7
     push!(
         plots,
         plot(
             t,
             θ_traj[i, :],
-            xlabel = "Temps (itérations)",
+            xlabel = "Time (iterations)",
             ylabel = "Angle (rad)",
-            title  = "Articulation q$i",
+            title  = "Joint q$i",
             legend = false
         )
     )
 end
 
 # ===============================
-# Affichage en grille
+# Grid layout
 # ===============================
 plot(
     plots...,

@@ -1,11 +1,11 @@
-function mvmt_z(θinit, #0 intiial
-    PA, #Initiale position
+function mvmt_z(θinit, #initial θ
+    PA, #Initial position
     PB, #Final position
     dt, #Step time
     rob) 
 
-    θ = copy(θinit) #copy intial θ
-    n = 150 #max iteraton
+    θ = copy(θinit) #copy initial θ
+    n = 150 #max iterations
 
     θ_traj = zeros(length(θ), n)
     z_traj = zeros(n)
@@ -38,24 +38,24 @@ function mvmt_z(θinit, #0 intiial
     end
 
     mgd_final = MGD(θ, rob)
-    Pe_final = mgd_final[1:3, 4]  # position finale
+    Pe_final = mgd_final[1:3, 4]  # final position
 
     println("Final position (m): ", round.(Pe_final, digits=4))
     println(z_traj)
     return θ_traj[:, 1:k_end], z_traj[1:k_end]
 end
 
-function mvmt_z2(θinit, #0 intiiale
-    PA, #Point de départ
-    PB, #Point d'arrivé
-    dt, #Pas de temps
+function mvmt_z2(θinit, #initial θ
+    PA, #Start point
+    PB, #End point
+    dt, #Time step
     θmin,
     θmax,
     α,
     rob)  
 
-    θ = copy(θinit) #copy intial θ
-    n = 150 #max iteraton
+    θ = copy(θinit) #copy initial θ
+    n = 150 #max iterations
 
     θ_traj = zeros(length(θ), n)
     z_traj = zeros(n)
@@ -94,22 +94,22 @@ function mvmt_z2(θinit, #0 intiiale
     end
 
         mgd_final = MGD(θ, rob)
-        Pe_final = mgd_final[1:3, 4]  # position finale
+        Pe_final = mgd_final[1:3, 4]  # final position
 
         println("Final position (m): ", round.(Pe_final, digits=4))
         println(z_traj)
         return θ_traj[:, 1:k_end], z_traj[1:k_end]
 end
 
-function mvmt(θinit, #0 intiiale
-    PA, #Point de départ
-    PB, #Point d'arrivé
-    Ad, #orientation désirée
-    dt, #Pas de temps
+function mvmt(θinit, #initial θ
+    PA, #Start point
+    PB, #End point
+    Ad, #desired orientation
+    dt, #Time step
     rob) 
 
-    θ = copy(θinit) #copie du 0 intiale
-    n = 1000 #nombre d'itérations
+    θ = copy(θinit) #copy of the initial θ
+    n = 1000 #number of iterations
 
     θ_traj = zeros(length(θ), n)
     traj = zeros(3, n)
@@ -127,7 +127,7 @@ function mvmt(θinit, #0 intiiale
 
         Ae = mgd[1:3, 1:3] 
 
-        A = Ad*transpose(Ae) #matrice d'orientation de l'efectueur
+        A = Ad*transpose(Ae) #end-effector orientation matrix
 
 
         ϕa = A[3, 2] - A[2, 3]
@@ -156,29 +156,29 @@ function mvmt(θinit, #0 intiiale
         end
     end
 
-    mgd_final = MGD(θ, rob)       # θ contient les angles finaux
-    Pe_final = mgd_final[1:3, 4]  # position finale
-    Ae_final = mgd_final[1:3, 1:3] # orientation finale (matrice 3x3)
+    mgd_final = MGD(θ, rob)       # θ contains the final angles
+    Pe_final = mgd_final[1:3, 4]  # final position
+    Ae_final = mgd_final[1:3, 1:3] # final orientation (3x3 matrix)
 
     Orientation_f = R2RTL(Ae_final)
 
-    println("Postion finale (m): ", round.(Pe_final, digits=4))
-    println("Orientation finale (rad): ", round.(Orientation_f, digits=4))
+    println("Final position (m): ", round.(Pe_final, digits=4))
+    println("Final orientation (rad): ", round.(Orientation_f, digits=4))
     return θ_traj[:, 1:k_end], traj[:, 1:k_end]
 end
 
-function mvmt2(θinit, #0 intiiale
-    PA, #Point de départ
-    PB, #Point d'arrivé
-    Ad, #orientation désirée
-    dt, #Pas de temps
+function mvmt2(θinit, #initial θ
+    PA, #Start point
+    PB, #End point
+    Ad, #desired orientation
+    dt, #Time step
     θmin,
     θmax,
     α,
     rob) 
 
-    θ = copy(θinit) #copie du 0 intiale
-    n = 200 #nombre d'itérations
+    θ = copy(θinit) #copy of the initial θ
+    n = 200 #number of iterations
 
     θ_traj = zeros(length(θ), n)
     traj = zeros(3, n)
@@ -198,7 +198,7 @@ function mvmt2(θinit, #0 intiiale
 
         Ae = mgd[1:3, 1:3] 
 
-        A = Ad*transpose(Ae) #matrice d'orientation de l'efectueur
+        A = Ad*transpose(Ae) #end-effector orientation matrix
 
 
         ϕa = A[3, 2] - A[2, 3]
@@ -233,13 +233,13 @@ function mvmt2(θinit, #0 intiiale
 
     println(θmoy)
 
-    mgd_final = MGD(θ, rob)       # θ contient les angles finaux
-    Pe_final = mgd_final[1:3, 4]  # position finale
-    Ae_final = mgd_final[1:3, 1:3] # orientation finale (matrice 3x3)
+    mgd_final = MGD(θ, rob)       # θ contains the final angles
+    Pe_final = mgd_final[1:3, 4]  # final position
+    Ae_final = mgd_final[1:3, 1:3] # final orientation (3x3 matrix)
 
     Orientation_f = R2RTL(Ae_final)
 
-    println("Postion finale (m): ", Pe_final)
-    println("Orientation finale (rad): ", Orientation_f)
+    println("Final position (m): ", Pe_final)
+    println("Final orientation (rad): ", Orientation_f)
     return θ_traj[:, 1:k_end], traj[:, 1:k_end]
 end

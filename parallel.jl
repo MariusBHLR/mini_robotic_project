@@ -1,5 +1,5 @@
 using Distributed 
-addprocs(4) # On ajoute 4 coeurs de processeur
+addprocs(4) # Add 4 CPU cores
 #----------------
 @everywhere global Te1 = 0.4; #sampling rate of task test1
 @everywhere global Te2 = 0.3; #sampling rate of task test2

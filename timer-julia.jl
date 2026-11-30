@@ -2,7 +2,7 @@ global temps = 0.0;
 global dt = 0.1;
 
 function Control_Loop_Once(::Timer)
-    println("temps=", temps)
+    println("time=", temps)
     println(" ")
     global temps = temps + dt
 end
